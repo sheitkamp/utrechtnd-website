@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Providers — Utrecht ND Kids Hub</title>
+  <meta name="description" content="Join a free directory of English-speaking therapists, coaches, and assessment providers for neurodivergent children in Utrecht. Listing is free." />
+  <link rel="icon" type="image/png" href="logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lilac:   #6B4FA0;
+      --coral:   #D4756B;
+      --dark:    #2A1F3D;
+      --grey:    #CECFC7;
+      --green:   #EFF8E2;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--green);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 2rem 0;
+      max-width: 880px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .logo-wrap { display: flex; align-items: center; text-decoration: none; }
+
+    .back-link {
+      color: var(--lilac);
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .back-link:hover { border-bottom-color: var(--lilac); }
+
+    /* ── PAGE ── */
+    main {
+      flex: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--grey);
+      color: var(--dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 em { font-style: normal; color: var(--lilac); }
+
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #4a4060;
+      margin-bottom: 3rem;
+    }
+
+    section { margin-bottom: 2.5rem; }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.35rem;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+    }
+
+    section p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #4a4060;
+      margin-bottom: 1rem;
+    }
+
+    section p:last-child { margin-bottom: 0; }
+
+    section strong { color: var(--dark); font-weight: 600; }
+
+    .section-divider {
+      width: 64px;
+      height: 2px;
+      background: var(--coral);
+      border-radius: 2px;
+      opacity: 0.5;
+      margin: 0 0 0.9rem;
+    }
+
+    /* ── CTA ── */
+    .cta-block {
+      background: #fdfef9;
+      border: 1.5px solid var(--grey);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .cta-block h2 { margin-bottom: 0.5rem; }
+
+    .cta-block p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #5c536e;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--lilac);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: #5a3f8a; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      display: inline-block;
+      color: var(--lilac);
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-decoration: none;
+      margin-top: 0.75rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-bottom-color: var(--lilac); }
+
+    .cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+
+    .note {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #6e6580;
+      background: rgba(206, 207, 199, 0.25);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .pdf-line {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6e6580;
+      margin-bottom: 1rem;
+    }
+
+    .pdf-line a {
+      color: var(--lilac);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--lilac);
+    }
+
+    a.inline-link {
+      color: var(--lilac);
+      text-decoration: none;
+      border-bottom: 1px solid var(--lilac);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      color: #a099b0;
+      border-top: 1px solid var(--grey);
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 1.5rem 1.25rem 0; }
+      main { padding: 2.5rem 1.25rem 1.5rem; }
+      .cta-block { padding: 1.5rem 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo-wrap" href="/">
+      <img src="logo-icon.png" alt="Utrecht ND Kids Hub" width="56" height="56" />
+    </a>
+    <a class="back-link" href="/">&larr; Back to home</a>
+  </header>
+
+  <main>
+    <span class="badge">For providers</span>
+
+    <h1>Be a <em>founding provider</em></h1>
+
+    <p class="subtitle">
+      Utrecht ND Kids Hub is a free, searchable directory connecting English-speaking
+      families in Utrecht with providers like you. Launching with our founding
+      providers — listing is free.
+    </p>
+
+    <section>
+      <div class="section-divider"></div>
+      <h2>What it is</h2>
+      <p>
+        Utrecht ND Kids Hub is a free, volunteer-run directory and resource for
+        English-speaking families in Utrecht looking for professional support for their
+        neurodivergent children. The site helps parents find English-friendly therapists,
+        coaches, and assessment providers, and understand how the Dutch support system works.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-divider"></div>
+      <h2>Why it matters</h2>
+      <p>
+        English-speaking and international families in Utrecht face a specific challenge:
+        most professional support for children is provided in Dutch. While many families
+        are on the path to learning Dutch and most children are in Dutch school, it can
+        take time to feel comfortable receiving support in Dutch.
+      </p>
+      <p>
+        Finding a provider who is qualified, experienced with neurodivergent kids, and
+        comfortable working in English is genuinely difficult — and right now there is no
+        single place to find them. <strong>This site changes that.</strong>
+      </p>
+    </section>
+
+    <section>
+      <div class="section-divider"></div>
+      <h2>What being listed means</h2>
+      <p>
+        Families will be able to browse the directory by specialty, age range, and language,
+        and contact you directly. Being listed means a backlink to your practice and
+        visibility with a community that is actively looking and currently has nowhere to go.
+      </p>
+      <p>
+        I'm looking for founding providers to launch with. If you work with neurodivergent
+        children and are comfortable providing services in English (or another language),
+        in Utrecht or online, I'd love to include you. Please feel free to share this page
+        with other eligible and interested providers.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-divider"></div>
+      <h2>Who am I, and why am I doing this?</h2>
+      <p>
+        Hi, I'm Laura. I'm an Italian-American mom of two kids, 10 and 12, who were born
+        in the US but haven't lived there for 10 years. When we arrived in Utrecht in 2021,
+        my eldest was struggling socially and emotionally. We didn't know if it was the move
+        or something more. She was at the taalschool learning Dutch and wasn't comfortable
+        yet receiving support in Dutch. At the time, we didn't know she was neurodivergent,
+        and we didn't understand how the system worked or where to get the right support.
+        We felt pretty lost, and the stakes felt high.
+      </p>
+      <p>
+        Four years on, both of my children have been diagnosed with different forms of
+        neurodivergence. We've navigated assessments, schools, and local resources, both
+        privately and through gemeente support. I've learned a lot, and I know how hard it
+        is for international families who are new here — or new to needing support for
+        their kids — and don't know where to start. Utrecht ND Kids Hub exists because I
+        wished something like it had existed when we arrived.
+      </p>
+    </section>
+
+    <div class="cta-block">
+      <h2>Join as a founding provider</h2>
+      <p>
+        Fill in the form below to be included. We're aiming for the site to be live by the
+        end of July 2026, launching with our founding providers — you'll be notified when
+        that happens. If your details change, contact us and we'll update your listing.
+      </p>
+      <div class="cta-actions">
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf2Bb8OL0JC9Tpti3EfvJyUW8uV68EA4jajuHpx5J0DP-gOMw/viewform?usp=header" target="_blank" rel="noopener">Apply to be listed</a>
+        <a class="btn-secondary" href="mailto:utrechtNDkidshub@purposebuiltbylaura.com">Questions? Get in touch</a>
+      </div>
+    </div>
+
+    <p class="pdf-line">
+      Prefer a document to forward or print?
+      <a href="provider-info.pdf" target="_blank" rel="noopener">Download the one-pager (PDF)</a>
+    </p>
+
+    <section>
+      <p class="note">
+        <strong>A final note:</strong> all listings are self-reported, with light screening
+        before being placed on the site. Utrecht ND Kids Hub is a volunteer-run resource and
+        does not verify credentials or current availability. We encourage families to do
+        their own due diligence before engaging any provider. This is an iterative work in
+        progress — you're welcome to reach out with constructive feedback.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Utrecht ND Kids Hub &nbsp;&middot;&nbsp; Utrecht, Netherlands
+  </footer>
+
+</body>
+</html>
